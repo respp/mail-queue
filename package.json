@@ -1,0 +1,32 @@
+{
+  "name": "mail-queue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small email queue on Postgres: idempotent API, workers with retries, leases and a dead letter state.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "migrate": "tsx src/db/migrate.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.7",
+    "@types/pg": "^8.10.2",
+    "tsx": "^3.12.7",
+    "typescript": "^5.2.2",
+    "vitest": "^0.34.3"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.1.1",
+    "drizzle-orm": "^0.28.5",
+    "hono": "^3.5.6",
+    "pg": "^8.11.3",
+    "zod": "^3.22.2"
+  }
+}

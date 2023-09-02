@@ -1,0 +1,8 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mail_queue
+    ports:
+      - "5433:5432"
