@@ -1,9 +1,11 @@
 import { serve } from "@hono/node-server";
-import { Hono } from "hono";
+import { createApp } from "./api.js";
+import { connect } from "./db/client.js";
+import { migrate } from "./db/migrate.js";
 
-const app = new Hono();
-app.get("/health", (c) => c.json({ ok: true }));
+const { db, pool } = connect();
+await migrate(pool);
 
 const port = Number(process.env.PORT ?? 3000);
-serve({ fetch: app.fetch, port });
+serve({ fetch: createApp(db).fetch, port });
 console.log(`listening on :${port}`);
