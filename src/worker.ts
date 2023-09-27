@@ -34,7 +34,7 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return Promise.race([p, timeout]).finally(() => clearTimeout(timer));
 }
 
-async function process(db: Db, mailer: Mailer, e: ClaimedEmail, opts: WorkerOptions, stats: BatchStats) {
+async function deliver(db: Db, mailer: Mailer, e: ClaimedEmail, opts: WorkerOptions, stats: BatchStats) {
   try {
     const { from, to, subject, html } = e;
     const res = await withTimeout(mailer.send({ from, to, subject, html }, { idempotencyKey: e.id }), opts.sendTimeoutMs);
@@ -53,7 +53,7 @@ export async function runOnce(db: Db, mailer: Mailer, opts: Partial<WorkerOption
   const o = { ...defaultWorkerOptions, ...opts };
   const batch = await claim(db, o.batchSize, o.leaseMs);
   const stats: BatchStats = { claimed: batch.length, sent: 0, retried: 0, dead: 0, lost: 0 };
-  await Promise.all(batch.map((e) => process(db, mailer, e, o, stats)));
+  await Promise.all(batch.map((e) => deliver(db, mailer, e, o, stats)));
   return stats;
 }
 
