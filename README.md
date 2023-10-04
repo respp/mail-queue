@@ -111,7 +111,7 @@ live in the SQL. They cover:
   instead of overwriting the newer attempt.
 - **At least once towards the provider.** There is no way to make "send" and
   "write sent" atomic. The email id goes to the provider as an idempotency key,
-  so a resend after a crash is deduplicated there. `sendTimeoutMs` (20 s) is
+  so a second send after a crash is deduplicated there. `sendTimeoutMs` (20 s) is
   kept well below the lease (60 s) so a slow send doesn't overlap with the next
   worker.
 - **Idempotency in one statement.** `INSERT ... ON CONFLICT DO NOTHING
